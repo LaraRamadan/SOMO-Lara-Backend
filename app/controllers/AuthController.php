@@ -1,17 +1,16 @@
 <?php
+
 require_once __DIR__ . '/../models/User.php';
 require_once __DIR__ . '/../core/Session.php';
 
-#require_once __DIR__ . '/../models/User.php';
-
 class AuthController
 {
-    public function showRegister()
+    public function showRegister(): void
     {
         require_once __DIR__ . '/../views/auth/register.php';
     }
 
-    public function register()
+    public function register(): void
     {
         $username = trim($_POST['username'] ?? '');
         $fullName = trim($_POST['full_name'] ?? '');
@@ -28,24 +27,29 @@ class AuthController
             $nationalId === '' ||
             $phoneNumber === ''
         ) {
-            echo "Please fill in all required fields.";
+            echo 'Please fill in all required fields.';
             return;
         }
 
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            echo "Please enter a valid email.";
+            echo 'Please enter a valid email.';
             return;
         }
 
         if (strlen($password) < 6) {
-            echo "Password must be at least 6 characters.";
+            echo 'Password must be at least 6 characters.';
+            return;
+        }
+
+        if (!preg_match('/^[0-9]{10}$/', $nationalId)) {
+            echo 'National ID must contain exactly 10 digits.';
             return;
         }
 
         $userModel = new User();
 
         if ($userModel->emailExists($email)) {
-            echo "This email is already registered.";
+            echo 'This email is already registered.';
             return;
         }
 
@@ -60,54 +64,83 @@ class AuthController
         ];
 
         if ($userModel->create($data)) {
-            echo "Account created successfully.";
-        } else {
-            echo "Failed to create account.";
+            header(
+                'Location: /SOMO/public/index.php?action=login'
+            );
+            exit;
         }
+
+        echo 'Failed to create account.';
     }
-    public function showLogin()
-{
-    require_once __DIR__ . '/../views/auth/login.php';
+
+    public function showLogin(): void
+    {
+        require_once __DIR__ . '/../views/auth/llogin.php';
+    }
+
+    public function login(): void
+    {
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+
+        if ($email === '' || $password === '') {
+            echo 'Please enter email and password.';
+            return;
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            echo 'Please enter a valid email.';
+            return;
+        }
+
+        $userModel = new User();
+        $user = $userModel->findByEmail($email);
+
+        if (!$user) {
+            echo 'Email or password is incorrect.';
+            return;
+        }
+
+        if (!password_verify($password, $user['password_hash'])) {
+            echo 'Email or password is incorrect.';
+            return;
+        }
+
+        Session::start();
+        session_regenerate_id(true);
+
+        Session::set('user_id', $user['user_id']);
+        Session::set('username', $user['user_name']);
+        Session::set('full_name', $user['full_name']);
+        Session::set('email', $user['email']);
+        Session::set('role', $user['role']);
+
+        $role = $user['role'];
+
+        if ($role === 'doctor') {
+            header(
+                'Location: /SOMO/public/index.php?action=doctor-dashboard'
+            );
+            exit;
+        }
+
+        if ($role === 'secretary') {
+            header(
+                'Location: /SOMO/public/index.php?action=secretary-appointments'
+            );
+            exit;
+        }
+
+        if ($role === 'admin') {
+            header(
+                'Location: /SOMO/public/index.php?action=secretary-appointments'
+            );
+            exit;
+        }
+
+        header(
+            'Location: /SOMO/public/index.php?action=dashboard'
+        );
+        exit;
+    }
 }
-
-public function login()
-{
-    $email = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-
-    if ($email === '' || $password === '') {
-        echo "Please enter email and password.";
-        return;
-    }
-
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        echo "Please enter a valid email.";
-        return;
-    }
-
-    $userModel = new User();
-    $user = $userModel->findByEmail($email);
-
-    if (!$user) {
-        echo "Email or password is incorrect.";
-        return;
-    }
-
-    if (!password_verify($password, $user['password_hash'])) {
-        echo "Email or password is incorrect.";
-        return;
-    }
-
-    Session::start();
-
-    session_regenerate_id(true);
-
-    Session::set('user_id', $user['user_id']);
-    Session::set('username', $user['user_name']);
-    Session::set('full_name', $user['full_name']);
-    Session::set('email', $user['email']);
-    Session::set('role', $user['role']);
-
-    header('Location: /SOMO/public/index.php?action=dashboard');
-    exit;
-}}

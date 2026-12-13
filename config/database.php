@@ -1,14 +1,29 @@
 <?php
-$userName="root";
-$host="localhost";
-$password="";
-$db_name="somo_db";
 
-$conn=mysqli_connect($host, $userName, $password, $db_name);
-if(!$conn){
-    die("Connection failed:". mysqli_connect_error());
+mysqli_report(MYSQLI_REPORT_OFF);
+
+$userName = "root";
+$host = "localhost";
+$password = "";
+$dbName = "somo_db";
+
+$conn = mysqli_connect(
+    $host,
+    $userName,
+    $password,
+    $dbName
+);
+
+if (!$conn) {
+    error_log("Database connection failed: " . mysqli_connect_error());
+
+    http_response_code(500);
+    exit("حدث خطأ في الاتصال بقاعدة البيانات.");
 }
-mysqli_set_charset($conn, "utf8mb4");
-#echo"Connected Sucessfully!";
 
-?>
+if (!mysqli_set_charset($conn, "utf8mb4")) {
+    error_log("Failed to set database charset: " . mysqli_error($conn));
+
+    http_response_code(500);
+    exit("حدث خطأ في إعداد قاعدة البيانات.");
+}

@@ -61,34 +61,262 @@ if (
     exit;
 }
 
-if ($action === 'dashboard') {
+if (
+    $action === 'edit-health-profile' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
     AuthMiddleware::handle();
 
-    $fullName = Session::get('full_name');
-    $role = Session::get('role');
-
-    echo 'Welcome, ' . htmlspecialchars((string) $fullName);
-    echo '<br>';
-    echo 'Your role is: ' . htmlspecialchars((string) $role);
-    echo '<br><br>';
-    
-    echo '<a href="/SOMO/public/index.php?action=profile">
-        View Health Profile
-      </a>';
-
-    echo '<br><br>';
-
-    echo '<a href="/SOMO/public/index.php?action=logout">
-            Logout
-          </a>';
-
+    $patientProfileController->edit();
     exit;
 }
 
-if ($action === 'logout') {
-    Session::destroy();
+if (
+    $action === 'update-health-profile' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::handle();
 
-    header('Location: /SOMO/public/index.php?action=login');
+    $patientProfileController->update();
+    exit;
+}
+if (
+    $action === 'health-profile' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showForm();
+    exit;
+}
+
+if (
+    $action === 'health-profile' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->save();
+    exit;
+}
+
+if (
+    $action === 'profile' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showProfile();
+    exit;
+}
+
+if (
+    $action === 'edit-health-profile' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->edit();
+    exit;
+}
+
+if (
+    $action === 'update-health-profile' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->update();
+    exit;
+}
+
+if (
+    $action === 'add-vital' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showVitalForm();
+    exit;
+}
+
+if (
+    $action === 'add-vital' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->saveVital();
+    exit;
+}
+
+if (
+    $action === 'vitals' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showVitals();
+    exit;
+}
+
+if (
+    $action === 'add-activity' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showActivityForm();
+    exit;
+}
+
+if (
+    $action === 'add-activity' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->saveActivity();
+    exit;
+}
+
+if (
+    $action === 'activities' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showActivities();
+    exit;
+}
+
+
+if (
+    $action === 'appointments' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showAppointments();
+    exit;
+}
+
+if (
+    $action === 'add-appointment' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showAppointmentForm();
+    exit;
+}
+
+if (
+    $action === 'add-appointment' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->saveAppointment();
+    exit;
+}
+
+if (
+    $action === 'doctor-appointments' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('doctor');
+
+    $patientProfileController->showDoctorAppointments();
+    exit;
+}
+
+if (
+    $action === 'update-appointment-status' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::requireRole('doctor');
+
+    $patientProfileController->updateAppointmentStatus();
+    exit;
+}
+if (
+    $action === 'secretary-appointments' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('secretary', 'admin');
+
+    $patientProfileController->showAllAppointments();
+    exit;
+}
+
+if (
+    $action === 'secretary-update-appointment-status' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::requireRole('secretary', 'admin');
+
+    $patientProfileController->updateAppointmentStatusBySecretary();
+    exit;
+}
+
+if (
+    $action === 'notifications' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showNotifications();
+    exit;
+}
+
+if (
+    $action === 'mark-notification-read' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->markNotificationAsRead();
+    exit;
+}
+
+if (
+    $action === 'doctor-patients' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('doctor');
+
+    $patientProfileController->showDoctorPatients();
+    exit;
+}
+
+if (
+    $action === 'doctor-patient-profile' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('doctor');
+
+    $patientProfileController->showDoctorPatientProfile();
+    exit;
+}
+
+if (
+    $action === 'doctor-dashboard' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('doctor');
+
+    $patientProfileController->showDoctorDashboard();
+    exit;
+}
+
+if (
+    $action === 'dashboard' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole('patient');
+
+    $patientProfileController->showPatientDashboard();
     exit;
 }
 
