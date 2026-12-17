@@ -1,12 +1,50 @@
 <?php
-/** @var array $profile */
-/** @var array $readings */
+
+$profileData = [];
+
+if (
+    isset($profile) &&
+    is_array($profile)
+) {
+    $profileData = $profile;
+}
+
+$readingsData = [];
+
+if (
+    isset($readings) &&
+    is_array($readings)
+) {
+    $readingsData = $readings;
+}
+function escapeDoctorPatientProfileValue(mixed $value): string
+{
+    return htmlspecialchars(
+        (string) ($value ?? '-'),
+        ENT_QUOTES,
+        'UTF-8'
+    );
+}
+
+$dateOfBirth = $profileData['date_of_birth'] ?? '-';
+$gender = $profileData['gender'] ?? '-';
+$height = $profileData['height'] ?? '-';
+$weight = $profileData['weight'] ?? '-';
+$allergies = $profileData['allergies'] ?? '-';
+$chronicDiseases = $profileData['chronic_diseases'] ?? '-';
+
+$seniorMode = !empty($profileData['is_senior_mode'])
+    ? 'Enabled'
+    : 'Disabled';
+
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
+
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
@@ -14,6 +52,7 @@
 
     <title>Patient Health Profile</title>
 </head>
+
 <body>
 
 <h1>Patient Health Profile</h1>
@@ -23,53 +62,39 @@
 
     <p>
         <strong>Date of Birth:</strong>
-        <?= htmlspecialchars(
-            (string) $profile['date_of_birth']
-        ) ?>
+        <?= escapeDoctorPatientProfileValue($dateOfBirth) ?>
     </p>
 
     <p>
         <strong>Gender:</strong>
-        <?= htmlspecialchars(
-            (string) $profile['gender']
-        ) ?>
+        <?= escapeDoctorPatientProfileValue($gender) ?>
     </p>
 
     <p>
         <strong>Height:</strong>
-        <?= htmlspecialchars(
-            (string) ($profile['height'] ?? '-')
-        ) ?>
+        <?= escapeDoctorPatientProfileValue($height) ?>
         cm
     </p>
 
     <p>
         <strong>Weight:</strong>
-        <?= htmlspecialchars(
-            (string) ($profile['weight'] ?? '-')
-        ) ?>
+        <?= escapeDoctorPatientProfileValue($weight) ?>
         kg
     </p>
 
     <p>
         <strong>Allergies:</strong>
-        <?= htmlspecialchars(
-            (string) ($profile['allergies'] ?? '-')
-        ) ?>
+        <?= escapeDoctorPatientProfileValue($allergies) ?>
     </p>
 
     <p>
         <strong>Chronic Diseases:</strong>
-        <?= htmlspecialchars(
-            (string) ($profile['chronic_diseases'] ?? '-')
-        ) ?>
+        <?= escapeDoctorPatientProfileValue($chronicDiseases) ?>
     </p>
 
     <p>
         <strong>Senior Mode:</strong>
-        <?= !empty($profile['is_senior_mode'])
-            ? 'Enabled'
-            : 'Disabled' ?>
+        <?= $seniorMode ?>
     </p>
 </section>
 
@@ -78,7 +103,7 @@
 <section>
     <h2>Vital Readings</h2>
 
-    <?php if (empty($readings)): ?>
+    <?php if (empty($readingsData)): ?>
 
         <p>No vital readings found.</p>
 
@@ -97,55 +122,45 @@
             </thead>
 
             <tbody>
-                <?php foreach ($readings as $reading): ?>
+                <?php foreach ($readingsData as $reading): ?>
                     <tr>
                         <td>
-                            <?= htmlspecialchars(
-                                (string) $reading['measured_at']
+                            <?= escapeDoctorPatientProfileValue(
+                                $reading['measured_at'] ?? '-'
                             ) ?>
                         </td>
 
                         <td>
-                            <?= htmlspecialchars(
-                                (string) (
-                                    $reading[
-                                        'blood_pressure_systolic'
-                                    ] ?? '-'
-                                )
+                            <?= escapeDoctorPatientProfileValue(
+                                $reading[
+                                    'blood_pressure_systolic'
+                                ] ?? '-'
                             ) ?>
                         </td>
 
                         <td>
-                            <?= htmlspecialchars(
-                                (string) (
-                                    $reading[
-                                        'blood_pressure_diastolic'
-                                    ] ?? '-'
-                                )
+                            <?= escapeDoctorPatientProfileValue(
+                                $reading[
+                                    'blood_pressure_diastolic'
+                                ] ?? '-'
                             ) ?>
                         </td>
 
                         <td>
-                            <?= htmlspecialchars(
-                                (string) (
-                                    $reading['blood_sugar'] ?? '-'
-                                )
+                            <?= escapeDoctorPatientProfileValue(
+                                $reading['blood_sugar'] ?? '-'
                             ) ?>
                         </td>
 
                         <td>
-                            <?= htmlspecialchars(
-                                (string) (
-                                    $reading['heart_rate'] ?? '-'
-                                )
+                            <?= escapeDoctorPatientProfileValue(
+                                $reading['heart_rate'] ?? '-'
                             ) ?>
                         </td>
 
                         <td>
-                            <?= htmlspecialchars(
-                                (string) (
-                                    $reading['weight'] ?? '-'
-                                )
+                            <?= escapeDoctorPatientProfileValue(
+                                $reading['weight'] ?? '-'
                             ) ?>
                         </td>
                     </tr>
@@ -164,9 +179,10 @@
 
 <br><br>
 
-<a href="/SOMO/public/index.php?action=dashboard">
+<a href="/SOMO/public/index.php?action=doctor-dashboard">
     Back to Dashboard
 </a>
 
 </body>
+
 </html>

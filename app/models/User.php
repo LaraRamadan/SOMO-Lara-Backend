@@ -182,76 +182,89 @@ class User
     }
 
     public function findByRole(string $role): array
-    {
-        $allowedRoles = [
-            'patient',
-            'doctor',
-            'secretary',
-            'admin'
-        ];
+{
+    $allowedRoles = [
+        'patient',
+        'doctor',
+        'secretary',
+        'admin'
+    ];
 
-        if (!in_array($role, $allowedRoles, true)) {
-            error_log('Invalid role requested: ' . $role);
+    if (!in_array($role, $allowedRoles, true)) {
+        error_log(
+            'Invalid role requested: ' . $role
+        );
 
-            return [];
-        }
+        return [];
+    }
 
-        $sql = "
-            SELECT
-                user_id,
-                user_name,
-                full_name,
-                email,
-                role
-            FROM users
-            WHERE role = ?
-            ORDER BY full_name ASC
-        ";
+    $sql = "
+        SELECT
+            user_id,
+            user_name,
+            full_name,
+            email,
+            phone_number,
+            role
+        FROM users
+        WHERE role = ?
+        ORDER BY full_name ASC
+    ";
 
-        $stmt = mysqli_prepare($this->conn, $sql);
+    $stmt = mysqli_prepare(
+        $this->conn,
+        $sql
+    );
 
-        if (!$stmt) {
-            error_log(
-                'User findByRole prepare failed: ' .
-                mysqli_error($this->conn)
-            );
+    if (!$stmt) {
+        error_log(
+            'User findByRole prepare failed: ' .
+            mysqli_error($this->conn)
+        );
 
-            return [];
-        }
+        return [];
+    }
 
-        mysqli_stmt_bind_param($stmt, 's', $role);
+    mysqli_stmt_bind_param(
+        $stmt,
+        's',
+        $role
+    );
 
-        if (!mysqli_stmt_execute($stmt)) {
-            error_log(
-                'User findByRole execute failed: ' .
-                mysqli_stmt_error($stmt)
-            );
+    if (!mysqli_stmt_execute($stmt)) {
+        error_log(
+            'User findByRole execute failed: ' .
+            mysqli_stmt_error($stmt)
+        );
 
-            mysqli_stmt_close($stmt);
-
-            return [];
-        }
-
-        $result = mysqli_stmt_get_result($stmt);
-
-        if (!$result) {
-            error_log(
-                'User findByRole result failed: ' .
-                mysqli_stmt_error($stmt)
-            );
-
-            mysqli_stmt_close($stmt);
-
-            return [];
-        }
-
-        $users = mysqli_fetch_all($result, MYSQLI_ASSOC);
-
-        mysqli_free_result($result);
         mysqli_stmt_close($stmt);
 
-        return $users;
+        return [];
     }
+
+    $result = mysqli_stmt_get_result($stmt);
+
+    if (!$result) {
+        error_log(
+            'User findByRole result failed: ' .
+            mysqli_stmt_error($stmt)
+        );
+
+        mysqli_stmt_close($stmt);
+
+        return [];
+    }
+
+    $users = mysqli_fetch_all(
+        $result,
+        MYSQLI_ASSOC
+    );
+
+    mysqli_free_result($result);
+    mysqli_stmt_close($stmt);
+
+    return $users;
+}
 
     public function create(array $data): bool
     {

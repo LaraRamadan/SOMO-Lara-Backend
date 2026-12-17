@@ -346,6 +346,175 @@ private function validateActivityInput(): ?array
     require_once __DIR__ . '/../views/patient/appointments.php';
 }
 
+public function showSecretaryAppointmentForm(): void
+{
+    $this->getAuthenticatedUserId();
+
+    $userModel = new User();
+
+    $patients = $userModel->findByRole('patient');
+    $doctors = $userModel->findByRole('doctor');
+
+    require_once __DIR__ . '/../views/secretary/add-appointment.php';
+}
+
+public function saveSecretaryAppointment(): void
+{
+    $this->getAuthenticatedUserId();
+
+    $data = $this->validateSecretaryAppointmentInput();
+
+    if ($data === null) {
+        return;
+    }
+
+    $appointmentModel = new Appointment();
+    $appointmentId = $appointmentModel->create($data);
+
+    if ($appointmentId <= 0) {
+        echo 'Failed to create appointment.';
+        return;
+    }
+
+    $notificationModel = new Notification();
+
+    $notificationModel->create([
+        'user_id' => (int) $data['patient_id'],
+        'appointment_id' => $appointmentId,
+        'notification_type' => 'appointment_created_by_secretary',
+        'title' => 'Appointment Created',
+        'message' =>
+            'An appointment has been created for you by the secretary.'
+    ]);
+
+    $notificationModel->create([
+        'user_id' => (int) $data['doctor_id'],
+        'appointment_id' => $appointmentId,
+        'notification_type' => 'new_appointment_request',
+        'title' => 'New Appointment Request',
+        'message' =>
+            'A new appointment has been created by the secretary.'
+    ]);
+
+    header(
+        'Location: /SOMO/public/index.php?action=secretary-appointments'
+    );
+
+    exit;
+}
+
+private function validateSecretaryAppointmentInput(): ?array
+{
+    $patientId = trim($_POST['patient_id'] ?? '');
+    $doctorId = trim($_POST['doctor_id'] ?? '');
+    $appointmentDate = trim($_POST['appointment_date'] ?? '');
+    $timeSlot = trim($_POST['time_slot'] ?? '');
+
+    if (
+        $patientId === '' ||
+        $doctorId === '' ||
+        $appointmentDate === '' ||
+        $timeSlot === ''
+    ) {
+        echo 'Please fill in all appointment fields.';
+        return null;
+    }
+
+    if (
+        !ctype_digit($patientId) ||
+        (int) $patientId <= 0
+    ) {
+        echo 'Invalid patient.';
+        return null;
+    }
+
+    if (
+        !ctype_digit($doctorId) ||
+        (int) $doctorId <= 0
+    ) {
+        echo 'Invalid doctor.';
+        return null;
+    }
+
+    $userModel = new User();
+
+    $patient = $userModel->findById((int) $patientId);
+    $doctor = $userModel->findById((int) $doctorId);
+
+    if (
+        !$patient ||
+        ($patient['role'] ?? '') !== 'patient'
+    ) {
+        echo 'Selected user is not a valid patient.';
+        return null;
+    }
+
+    if (
+        !$doctor ||
+        ($doctor['role'] ?? '') !== 'doctor'
+    ) {
+        echo 'Selected user is not a valid doctor.';
+        return null;
+    }
+
+    $date = DateTime::createFromFormat(
+        'Y-m-d',
+        $appointmentDate
+    );
+
+    $dateErrors = DateTime::getLastErrors();
+
+    if (
+        !$date ||
+        (
+            $dateErrors !== false &&
+            (
+                $dateErrors['warning_count'] > 0 ||
+                $dateErrors['error_count'] > 0
+            )
+        ) ||
+        $date->format('Y-m-d') !== $appointmentDate
+    ) {
+        echo 'Invalid appointment date.';
+        return null;
+    }
+
+    if ($date < new DateTime('today')) {
+        echo 'Appointment date cannot be in the past.';
+        return null;
+    }
+
+    $time = DateTime::createFromFormat(
+        'H:i',
+        $timeSlot
+    );
+
+    $timeErrors = DateTime::getLastErrors();
+
+    if (
+        !$time ||
+        (
+            $timeErrors !== false &&
+            (
+                $timeErrors['warning_count'] > 0 ||
+                $timeErrors['error_count'] > 0
+            )
+        ) ||
+        $time->format('H:i') !== $timeSlot
+    ) {
+        echo 'Invalid appointment time.';
+        return null;
+    }
+
+    return [
+        'patient_id' => (int) $patientId,
+        'doctor_id' => (int) $doctorId,
+        'appointment_date' => $appointmentDate,
+        'time_slot' => $timeSlot,
+        'status' => 'pending'
+    ];
+}
+
 public function showAppointmentForm(): void
 {
     $this->getAuthenticatedUserId();
@@ -578,10 +747,25 @@ public function updateAppointmentStatus(): void
 
 public function showAllAppointments(): void
 {
-    $this->getAuthenticatedUserId();
+    $userId = $this->getAuthenticatedUserId();
+
+    if ($userId === null) {
+        return;
+    }
 
     $appointmentModel = new Appointment();
     $appointments = $appointmentModel->findAll();
+
+    $userModel = new User();
+    $patients = $userModel->findByRole('patient');
+
+    $notificationModel = new Notification();
+
+    $notifications = $notificationModel
+        ->findByUserId($userId);
+
+    $unreadNotifications = $notificationModel
+        ->countUnreadByUserId($userId);
 
     require_once __DIR__ . '/../views/secretary/appointments.php';
 }
@@ -645,7 +829,7 @@ private function createAppointmentStatusNotification(
     if (!$appointment) {
         error_log(
             'Notification skipped: appointment not found.'
-        );
+        ); 
 
         return;
     }

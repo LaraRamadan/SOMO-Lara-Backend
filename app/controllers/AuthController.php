@@ -143,4 +143,14 @@ class AuthController
         );
         exit;
     }
+    public function logout(): void
+{
+    Session::destroy();
+
+    header(
+        'Location: /SOMO/public/index.php?action=login'
+    );
+
+    exit;
+}
 }

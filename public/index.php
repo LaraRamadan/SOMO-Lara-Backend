@@ -29,14 +29,11 @@ if ($action === 'login' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $authController->login();
     exit;
 }
-
 if (
-    $action === 'health-profile' &&
+    $action === 'logout' &&
     $_SERVER['REQUEST_METHOD'] === 'GET'
 ) {
-    AuthMiddleware::handle();
-
-    $patientProfileController->showForm();
+    $authController->logout();
     exit;
 }
 
@@ -210,6 +207,20 @@ if (
     $patientProfileController->showAppointmentForm();
     exit;
 }
+if (
+    $action === 'secretary-add-appointment' &&
+    $_SERVER['REQUEST_METHOD'] === 'GET'
+) {
+    AuthMiddleware::requireRole(
+        'secretary',
+        'admin'
+    );
+
+    $patientProfileController
+        ->showSecretaryAppointmentForm();
+
+    exit;
+}
 
 if (
     $action === 'add-appointment' &&
@@ -218,6 +229,21 @@ if (
     AuthMiddleware::requireRole('patient');
 
     $patientProfileController->saveAppointment();
+    exit;
+}
+
+if (
+    $action === 'secretary-save-appointment' &&
+    $_SERVER['REQUEST_METHOD'] === 'POST'
+) {
+    AuthMiddleware::requireRole(
+        'secretary',
+        'admin'
+    );
+
+    $patientProfileController
+        ->saveSecretaryAppointment();
+
     exit;
 }
 
@@ -264,7 +290,12 @@ if (
     $action === 'notifications' &&
     $_SERVER['REQUEST_METHOD'] === 'GET'
 ) {
-    AuthMiddleware::requireRole('patient');
+    AuthMiddleware::requireRole(
+        'patient',
+        'doctor',
+        'secretary',
+        'admin'
+    );
 
     $patientProfileController->showNotifications();
     exit;
@@ -274,7 +305,12 @@ if (
     $action === 'mark-notification-read' &&
     $_SERVER['REQUEST_METHOD'] === 'POST'
 ) {
-    AuthMiddleware::requireRole('patient');
+    AuthMiddleware::requireRole(
+        'patient',
+        'doctor',
+        'secretary',
+        'admin'
+    );
 
     $patientProfileController->markNotificationAsRead();
     exit;

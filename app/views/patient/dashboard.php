@@ -271,10 +271,16 @@ $unreadNotifications = (int) $unreadNotifications;
                         <!-- رابط صفحة الملف الشخصي -->
                         <li><a class="dropdown-item py-2" href="/SOMO/public/index.php?action=profile"><i
                                     class="bi bi-person-circle me-2 text-pink"></i> الملف الشخصي</a></li>
-                        <!-- رابط صفحة الإعدادات -->
-                        <li><a class="dropdown-item py-2" href="settings.php"><i
-                                    class="bi bi-gear-fill me-2 text-secondary"></i> الإعدادات</a></li>
+                        <!-- رابط الإعدادات -->
                         <li>
+                            <a
+                                class="dropdown-item py-2"
+                                href="/SOMO/public/index.php?action=profile"
+                            >
+                                <i class="bi bi-gear-fill me-2 text-secondary"></i>
+                                الإعدادات والملف الشخصي
+                            </a>
+                        </li>
                             <hr class="dropdown-divider">
                         </li>
                         <!-- رابط تسجيل الخروج -->
