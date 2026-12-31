@@ -1,0 +1,11 @@
+# Runtime dependencies of the MedScript AI component (Python 3.10+)
+# Install:  python -m pip install -r requirements.txt
+google-genai>=2.0.0,<3            # official Google Gen AI SDK (Gemini API); needed for real analysis only
+opencv-python-headless>=4.10.0.84  # >=4.10 so it works with numpy 2 as well as numpy 1.x
+numpy>=1.24
+Pillow>=10.1
+pydantic>=2.5,<3
+reportlab>=4.0
+python-dotenv>=1.0
+arabic-reshaper>=3.0.0             # Arabic letter shaping
+python-bidi>=0.5.2,<1              # bidirectional text ordering (wheels exist for Windows/macOS/Linux)

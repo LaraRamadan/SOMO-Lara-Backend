@@ -1,0 +1,104 @@
+{
+  "is_prescription": true,
+  "document_legibility": "good",
+  "model_confidence": 0.9,
+  "patient_name": {
+    "status": "recognized",
+    "text": "Sara Ahmed"
+  },
+  "prescription_date": {
+    "status": "not_specified",
+    "text": ""
+  },
+  "doctor_name": {
+    "status": "not_specified",
+    "text": ""
+  },
+  "medications": [
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Panadol"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "500 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "حبتين"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "مرتين يومياً"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "لمدة 5 أيام"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "بعد الأكل"
+      },
+      "additional_instructions": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Augmentin"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "1 g"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "حبة واحدة"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "Twice daily"
+      },
+      "administration_time": {
+        "status": "recognized",
+        "text": "morning and evening"
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "قبل الأكل"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "اشرب كمية كافية من الماء"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    }
+  ],
+  "general_notes": []
+}

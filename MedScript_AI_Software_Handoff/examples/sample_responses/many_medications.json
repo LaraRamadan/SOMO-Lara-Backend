@@ -1,0 +1,356 @@
+{
+  "is_prescription": true,
+  "document_legibility": "good",
+  "model_confidence": 0.9,
+  "patient_name": {
+    "status": "recognized",
+    "text": "Test Patient"
+  },
+  "prescription_date": {
+    "status": "not_specified",
+    "text": ""
+  },
+  "doctor_name": {
+    "status": "not_specified",
+    "text": ""
+  },
+  "medications": [
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Medication1"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "250 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "حبة واحدة"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "ثلاث مرات يومياً"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "Keep refrigerated"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Medication2"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "250 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "1 tablet"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "Three times daily"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "Keep refrigerated"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Medication3"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "250 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "حبة واحدة"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "ثلاث مرات يومياً"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "Take with a full glass of water and avoid driving or operating heavy machinery until you know how this medication affects you. Take with a full glass of water and avoid driving or operating heavy machinery until you know how this medication affects you. "
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Medication4"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "250 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "1 tablet"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "Three times daily"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "Keep refrigerated"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Medication5"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "250 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "حبة واحدة"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "ثلاث مرات يومياً"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "Keep refrigerated"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Medication6"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "250 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "1 tablet"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "Three times daily"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "Keep refrigerated"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Medication7"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "250 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "حبة واحدة"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "ثلاث مرات يومياً"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "Keep refrigerated"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Medication8"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "250 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "1 tablet"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "Three times daily"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "Keep refrigerated"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    }
+  ],
+  "general_notes": []
+}

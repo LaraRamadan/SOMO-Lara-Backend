@@ -1,0 +1,104 @@
+{
+  "is_prescription": true,
+  "document_legibility": "poor",
+  "model_confidence": 0.45,
+  "patient_name": {
+    "status": "not_specified",
+    "text": ""
+  },
+  "prescription_date": {
+    "status": "not_specified",
+    "text": ""
+  },
+  "doctor_name": {
+    "status": "not_specified",
+    "text": ""
+  },
+  "medications": [
+    {
+      "medication_name": {
+        "status": "unclear",
+        "text": "Amox??"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "500 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "حبة واحدة"
+      },
+      "frequency": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "بعد الأكل"
+      },
+      "additional_instructions": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Ventolin"
+      },
+      "strength": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "2 puffs"
+      },
+      "frequency": {
+        "status": "unclear",
+        "text": ""
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "10 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "additional_instructions": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    }
+  ],
+  "general_notes": []
+}

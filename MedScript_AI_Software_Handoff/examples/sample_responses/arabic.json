@@ -1,0 +1,109 @@
+{
+  "is_prescription": true,
+  "document_legibility": "good",
+  "model_confidence": 0.9,
+  "patient_name": {
+    "status": "recognized",
+    "text": "أحمد محمد علي"
+  },
+  "prescription_date": {
+    "status": "not_specified",
+    "text": ""
+  },
+  "doctor_name": {
+    "status": "not_specified",
+    "text": ""
+  },
+  "medications": [
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "باراسيتامول"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "500 ملغ"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "حبتين"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "ثلاث مرات يومياً"
+      },
+      "administration_time": {
+        "status": "recognized",
+        "text": "صباحاً"
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "لمدة 5 أيام"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "بعد الأكل"
+      },
+      "additional_instructions": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "شراب السعال"
+      },
+      "strength": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "ملعقة واحدة"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "مرتين يومياً"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "لمدة أسبوع"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "يرج الزجاجة جيداً قبل الاستعمال"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    }
+  ],
+  "general_notes": [
+    {
+      "status": "recognized",
+      "text": "مراجعة العيادة بعد أسبوع"
+    }
+  ]
+}

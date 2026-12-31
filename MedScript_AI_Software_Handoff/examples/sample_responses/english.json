@@ -1,0 +1,109 @@
+{
+  "is_prescription": true,
+  "document_legibility": "good",
+  "model_confidence": 0.9,
+  "patient_name": {
+    "status": "recognized",
+    "text": "John Smith"
+  },
+  "prescription_date": {
+    "status": "recognized",
+    "text": "12/03/2026"
+  },
+  "doctor_name": {
+    "status": "recognized",
+    "text": "Dr. A. Walker"
+  },
+  "medications": [
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Amoxicillin"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "500 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "1 capsule"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "Three times daily"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "7 days"
+      },
+      "route": {
+        "status": "recognized",
+        "text": "Orally"
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    },
+    {
+      "medication_name": {
+        "status": "recognized",
+        "text": "Ibuprofen"
+      },
+      "strength": {
+        "status": "recognized",
+        "text": "400 mg"
+      },
+      "dose": {
+        "status": "recognized",
+        "text": "1 tablet"
+      },
+      "frequency": {
+        "status": "recognized",
+        "text": "Every 8 hours"
+      },
+      "administration_time": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "duration": {
+        "status": "recognized",
+        "text": "5 days"
+      },
+      "route": {
+        "status": "not_specified",
+        "text": ""
+      },
+      "food_instructions": {
+        "status": "recognized",
+        "text": "After meals"
+      },
+      "additional_instructions": {
+        "status": "recognized",
+        "text": "Do not exceed 3 tablets per day"
+      },
+      "other_information": {
+        "status": "not_specified",
+        "text": ""
+      }
+    }
+  ],
+  "general_notes": [
+    {
+      "status": "recognized",
+      "text": "Review in 1 week"
+    }
+  ]
+}
